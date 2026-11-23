@@ -32,8 +32,13 @@ With two monitors, the game positions its window from the X11 monitor layout, wh
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/Czekoloczek/DeltaruneOnline/issues) with:
+Open an issue with the [bug report form](https://github.com/Czekoloczek/DeltaruneOnline/issues/new?template=bug_report.yml). It asks for:
 - what happened and when (the frame number from the message, if there is one),
-- `drnet.log` from **every** PC,
+- whether the SHA-256 of `data.win` matches on every PC,
 - your operating system (Windows, or Linux with which Proton version),
-- the game version and the Local Multiplayer version.
+- the game version, the Local Multiplayer version and the DeltaruneOnline commit you built from,
+- `drnet.log` from **every** PC.
+
+`drnet.log` contains the address you connected to: if it is a public IP, replace it with `x.x.x.x` before you attach the file. Never attach `data.win` or other game or mod files.
+
+Security problems (for example something a stranger could do to your PC through the game's network port) go privately to the [Security tab](https://github.com/Czekoloczek/DeltaruneOnline/security), not into a public issue.
