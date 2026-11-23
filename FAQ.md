@@ -34,7 +34,7 @@ Yes. Without `dronline.ini` (or with `mode=off`) it plays exactly like the modde
 
 ## Is it finished?
 
-No. It works between two copies of the game on one PC, but it has not been tested between two PCs with people playing yet. The plan is on the [project board](https://github.com/users/Czekoloczek/projects/3) and in the [issues](https://github.com/Czekoloczek/DeltaruneOnline/issues).
+No. It has run between two PCs over the internet without the games drifting apart, but battles, a chapter change and people actually playing are not tested yet. The plan is on the [project board](https://github.com/users/Czekoloczek/projects/3) and in the [issues](https://github.com/Czekoloczek/DeltaruneOnline/issues).
 
 ## Who made it?
 

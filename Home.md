@@ -1,6 +1,6 @@
 **DeltaruneOnline** lets two or three people play DELTARUNE together, each on their own PC. It is built on top of the [Local Multiplayer mod](https://gamebanana.com/mods/601376) by Yomsman: instead of sharing one keyboard, every player runs the full game and the games exchange only the buttons each player presses.
 
-> **Status: early.** Only Chapter 5 works so far. It has been tested with two copies of the game on one PC, not yet between two PCs with people actually playing. Expect rough edges and please [report what you find](Troubleshooting#reporting-a-problem).
+> **Status: early.** Only Chapter 5 works so far. It has run between two PCs over the internet (Windows and Linux, about 14 ms ping) for over 5 minutes without the games drifting apart, and when one player quits, the other game shows it at once. Battles, a chapter change and people actually playing are not tested yet. Expect rough edges and please [report what you find](Troubleshooting#reporting-a-problem).
 
 ## Pages
 

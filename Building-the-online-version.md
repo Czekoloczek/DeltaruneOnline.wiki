@@ -6,12 +6,24 @@ Every player builds the online version from their **own** files. Nothing from th
 
 - **DELTARUNE** from Steam (the current version).
 - **Local Multiplayer mod v19** by Yomsman, from [GameBanana](https://gamebanana.com/mods/601376).
-- **Python 3.10 or newer**.
-- The **UndertaleModTool command-line tool** (`UndertaleModCli`), built from [UndertaleModTool](https://github.com/UnderminersTeam/UndertaleModTool) with the .NET SDK.
+- **Python 3.11 or newer** (3.10 no longer gets security fixes).
+- The **UndertaleModTool command-line tool** (`UndertaleModCli`), built from [UndertaleModTool](https://github.com/UnderminersTeam/UndertaleModTool) with the .NET SDK. **Everybody must build it from the same commit** (`git log -1 --format=%h` in its folder shows which): a different version writes a different `data.win` from the same files.
+- **xdelta3**, for the one-command build below.
 - **mingw-w64** to build `drnet.dll`, the small network library the patched game loads:
   - Linux: `mingw-w64-gcc` (Arch, CachyOS) or `gcc-mingw-w64-x86-64` (Debian, Ubuntu);
   - Windows: the mingw-w64 GCC from [MSYS2](https://www.msys2.org/) or a similar package.
 - This repository: `git clone https://github.com/Czekoloczek/DeltaruneOnline`.
+
+## One command
+
+`patcher/build.py` does steps 2 and 4 below for you. It checks that your Chapter 5 and the mod are exactly the versions it knows, applies the mod, patches the result and writes `data.win` and `drnet.dll` to `build/chapter5_windows/`. Build `drnet.dll` first (step 3), then run it from the repository folder:
+
+```
+python3 patcher/build.py --game "DELTARUNE" --mod "deltarunelocalmultiplayer_v19" \
+    --utmt PATH/TO/UndertaleModCli.dll --out build
+```
+
+`--game` is your game folder (the one with `DELTARUNE.exe`) and `--mod` the mod's folder or its Chapter 5 `.xdelta` file; neither is changed. At the end it prints the SHA-256 of the new `data.win`. Copy both files into the `chapter5_windows` folder of your game copy (step 1) and compare the SHA-256 with your partner (step 6).
 
 ## Steps
 
@@ -21,7 +33,7 @@ Every player builds the online version from their **own** files. Nothing from th
    ```
    sh native/build.sh
    ```
-   On Windows run it from Git Bash or an MSYS2 shell with `CC=gcc sh native/build.sh` (the `CC` option arrives with [pull request #11](https://github.com/Czekoloczek/DeltaruneOnline/pull/11); until then, call `gcc` with the two lines from `native/build.sh` by hand). The result is in `native/build/`.
+   On Windows run it from Git Bash or an MSYS2 shell with `CC=gcc sh native/build.sh`. The result is in `native/build/`.
 4. **Patch Chapter 5:**
    ```
    python3 patcher/dronline_patch.py --utmt PATH/TO/UndertaleModCli.dll \
@@ -33,8 +45,6 @@ Every player builds the online version from their **own** files. Nothing from th
    - Windows (Command Prompt): `certutil -hashfile data.win SHA256`
    - Linux: `sha256sum data.win`
 
-   If the values differ, you started from different game or mod versions; rebuild until they match.
+   If the values differ, you started from different game, mod or UndertaleModTool versions; rebuild until they match.
 
 Without a `dronline.ini` the patched game plays exactly like the modded one. To play online, continue with [Playing with a friend](Playing-with-a-friend).
-
-> A one-command build with version checks (`patcher/build.py`) is in progress: [pull request #3](https://github.com/Czekoloczek/DeltaruneOnline/pull/3).

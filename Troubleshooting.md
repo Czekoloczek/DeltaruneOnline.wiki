@@ -16,7 +16,7 @@ No input arrived from another player for several seconds: their game closed, the
 
 **"DESYNC at frame N" in the status line**
 The games are no longer identical, so what you see may differ from what your partner sees. Usually the games did not start from the same files. Check:
-- the SHA-256 of `chapter5_windows/data.win` is the same on every PC ([Building](Building-the-online-version#steps), step 6);
+- the SHA-256 of `chapter5_windows/data.win` is the same on every PC ([Building](Building-the-online-version#steps), step 6); if not, everybody must build from the same game, mod and UndertaleModTool versions;
 - everybody started from the host's save folder, including `keyconfig_mod.ini` and `true_config.ini`;
 - `seed` and `players` are the same everywhere.
 
