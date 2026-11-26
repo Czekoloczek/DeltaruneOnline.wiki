@@ -45,6 +45,6 @@ python3 patcher/build.py --game "DELTARUNE" --mod "deltarunelocalmultiplayer_v19
    - Windows (Command Prompt): `certutil -hashfile data.win SHA256`
    - Linux: `sha256sum data.win`
 
-   If the values differ, you started from different game, mod or UndertaleModTool versions; rebuild until they match.
+   If the values differ, you started from different game, mod or UndertaleModTool versions; rebuild until they match. The game checks this too when it connects and refuses a player whose `data.win` differs from the host's, showing both hashes ([Troubleshooting](Troubleshooting#messages)), so comparing beforehand only saves you a failed start.
 
 Without a `dronline.ini` the patched game plays exactly like the modded one. To play online, continue with [Playing with a friend](Playing-with-a-friend).
