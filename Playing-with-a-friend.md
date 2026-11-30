@@ -35,9 +35,22 @@ port=7845
 
 ## 3. Start
 
-Everybody starts the game and picks **Chapter 5**. The game shows "Waiting for other players..." until everyone is there (up to 2 minutes), then all games start on the same frame. The status line at the top shows your role, the ping and the input delay, for example `host, player 1 of 2, ping 81 ms, delay 1 (auto)`.
+Everybody starts the game and picks **Chapter 5**, in any order. Until everyone is connected, the game is paused on a black screen that says **"Waiting for the Other Player"** (with three players, "…Players"). Under it you see:
 
-Each player uses their usual controls (arrows, Z, X, C or a gamepad); the game maps them to their own player.
+- your role: on the host "You are the host (player 1), waiting on UDP port 7845.", on a joining PC your player number and the host address and port you are calling;
+- how long you have waited and how long is left: each game gives up after 2 minutes;
+- on a host with three players, how many are in, for example "2 of 3 players are here";
+- on the host, in yellow, why it turned a player away ("Turned away: …"), for example because their `data.win` differs. The host keeps waiting, so that player can fix it and start again ([Troubleshooting](Troubleshooting#turned-away-by-the-host)).
+
+Hold Esc for a second to quit while waiting. With three players, a player who quits here can simply start the game again: the host stops counting them and counts them again when they are back.
+
+When everyone is there, all games go on from the same frame. The status line at the top then shows your role, the ping and the input delay, for example `ONLINE host | host, player 1 of 2, ping 81 ms, delay 1 (auto)`.
+
+Each player uses their usual controls (arrows, Z, X, C or a gamepad); the game maps them to their own player. In battle your own SOUL is drawn in full colour and the other players' SOULs faint, so you can tell them apart ([`other_souls`](Settings)).
+
+## The intro video
+
+When you enter the Dark World in a new Chapter 5 game, the game plays an intro video. Its end is not part of the synchronized game yet, so the games may leave it on different frames, and under Proton it stays black ([#63](https://github.com/Czekoloczek/DeltaruneOnline/issues/63)). Until that is fixed, start online sessions from a save made **after** the video: the host plays up to the first save point alone (with `mode=off` or without `dronline.ini`) and shares that save as in step 1. On Linux, see [Troubleshooting](Troubleshooting#black-screen-at-the-intro-video-linux-proton) for getting past the video.
 
 ## Playing over the internet
 
