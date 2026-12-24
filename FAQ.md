@@ -30,7 +30,7 @@ Yes, with a virtual LAN such as WireGuard, Tailscale, ZeroTier or Radmin VPN. Se
 
 ## Does it work on Linux?
 
-Yes, under Proton: one of the two PCs it is tested on runs Linux, the other Windows. Chapter 5's intro video does not play there yet, but the game lets you skip it ([Troubleshooting](Troubleshooting#black-screen-at-the-intro-video-linux-proton)).
+Yes, under Proton: one of the two PCs it is tested on runs Linux, the other Windows. Chapter 5's intro video does not show there; the screen stays black for its 30 seconds and then the online game goes on by itself ([Troubleshooting](Troubleshooting#black-screen-at-the-intro-video-linux-proton)).
 
 ## Can a program or an AI play?
 

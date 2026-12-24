@@ -24,4 +24,4 @@ All keys go in the `[online]` section.
 
 `players`, `port` and `seed` must be the same on every PC, and `immortal` is taken from the host. The other keys are your own: they can differ between players.
 
-Options that are not online settings, like the controls and the Local Multiplayer options (shared inventory, easier bosses, old rhythm game and so on), stay in the game's own menus and in `keyconfig_mod.ini`. They must be the same for everyone; see [Playing with a friend](Playing-with-a-friend#1-start-from-the-same-files).
+Options that are not online settings, like the controls and the Local Multiplayer options (shared invincibility after a hit, easier bosses, old rhythm game and so on), stay in the game's own menus and in `keyconfig_mod.ini`. They must be the same for everyone; see [Playing with a friend](Playing-with-a-friend#1-start-from-the-same-files).

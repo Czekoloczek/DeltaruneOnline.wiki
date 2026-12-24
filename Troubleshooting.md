@@ -64,7 +64,9 @@ The games advance together, frame by frame, so everybody plays at the speed of t
 
 ## Black screen at the intro video (Linux, Proton)
 
-When you enter the Dark World in Chapter 5, the game plays an intro video. Under Proton the screen stays black and the game does not go on ([#63](https://github.com/Czekoloczek/DeltaruneOnline/issues/63); seen with GE-Proton 10 in the Steam Linux Runtime, also with the online mode off). The game has its own way around it: close the game, start it again and come back to that point from your last save. Because the video did not finish last time, the game now asks "Skip the intro / Try and watch anyway". Choose **Skip the intro**. For online sessions see [Playing with a friend](Playing-with-a-friend#the-intro-video).
+When you enter the Dark World in Chapter 5, the game plays an intro video, and under Proton the screen stays black instead. **Online, just wait:** a note on the screen says that this PC can't play the video, and after about 30 seconds the game goes on, together with the other players. If there is no note and the game never goes on, the build is from before 2026-12-22 ([#63](https://github.com/Czekoloczek/DeltaruneOnline/issues/63)): build the current version, on every PC.
+
+With the online mode off (`mode=off` or no `dronline.ini`) the game waits for the video player, as it does without this project, so it stays in the black room. The game has its own way around it: close the game, start it again and come back to that point from your last save. Because the video did not finish last time, the game now asks "Skip the intro / Try and watch anyway". Choose **Skip the intro**. Online this question is not asked.
 
 ## Linux / Proton: the window opens off screen
 

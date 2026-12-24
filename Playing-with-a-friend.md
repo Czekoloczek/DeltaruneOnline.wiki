@@ -50,7 +50,9 @@ Each player uses their usual controls (arrows, Z, X, C or a gamepad); the game m
 
 ## The intro video
 
-When you enter the Dark World in a new Chapter 5 game, the game plays an intro video. Its end is not part of the synchronized game yet, so the games may leave it on different frames, and under Proton it stays black ([#63](https://github.com/Czekoloczek/DeltaruneOnline/issues/63)). Until that is fixed, start online sessions from a save made **after** the video: the host plays up to the first save point alone (with `mode=off` or without `dronline.ini`) and shares that save as in step 1. On Linux, see [Troubleshooting](Troubleshooting#black-screen-at-the-intro-video-linux-proton) for getting past the video.
+When you enter the Dark World in a new Chapter 5 game, the game plays an intro video of about 30 seconds. It ends for everybody in the same frame, also when one PC can't play it, so you can start an online session before the video. A PC that can't play it, such as one under Proton, shows a black screen with the note "This PC can't play the video. The game goes on when it is over." and then goes on together with the others. You don't have to press anything. The game's own question whether to skip the intro is not asked online.
+
+This needs a build from 2026-12-22 or later. With an older one, start from a save made **after** the video.
 
 ## Playing over the internet
 
