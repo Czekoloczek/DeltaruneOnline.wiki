@@ -44,6 +44,7 @@ When the host refuses a player, it keeps waiting, and its waiting screen says wh
 - **"player N has a different data.win (theirs …, mine …)"**: the `data.win` files differ; that player sees "different data.win than the host".
 - **"player N has players=X, host has players=Y"**: `players=` differs; that player sees "different player count than the host".
 - **"player N runs a different DeltaruneOnline version (protocol X, mine Y)"** or "other player runs a different DeltaruneOnline version": the builds differ; that player sees "different DeltaruneOnline version than the host".
+- **"two players use player=N in dronline.ini"**: two joining players have the same `player=` number. The first one keeps the place and the other one goes on calling. That player closes the game, sets a number of their own ([Settings](Settings)) and starts again.
 
 ## Stuck on the waiting screen
 

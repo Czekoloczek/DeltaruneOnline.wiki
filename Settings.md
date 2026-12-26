@@ -9,8 +9,8 @@ All keys go in the `[online]` section.
 | `player` | `1`, `2`, `3` | `1` | Your player number. The host is always player 1. |
 | `host` | address | `127.0.0.1` | Joining players: the host's address (LAN, VPN or public). |
 | `port` | number | `7845` | UDP port. The host must be reachable on it. |
-| `delay` | `auto` or a number | `auto` | Input delay in frames. `auto` picks it from the measured ping so the game never waits. A fixed `0` waits for the network every frame and slows the game down above about 30 ms ping. |
-| `maxdelay` | number | `6` | Upper limit for `delay=auto`. |
+| `delay` | `auto` or `0` to `7` | `auto` | Input delay in frames. `auto` picks it from the measured ping so the game never waits. A fixed `0` waits for the network every frame and slows the game down above about 30 ms ping. |
+| `maxdelay` | `0` to `7` | `6` | Upper limit for `delay=auto`. Higher numbers in `delay` or `maxdelay` count as `7`. |
 | `seed` | number | `1234` | Shared random seed. Must be the same for everyone. |
 | `pad` | number | `-1` | Your gamepad index; `-1` uses the first connected gamepad. |
 | `other_souls` | `0` to `1` | `0.1` | How visible the other players' SOULs are in battle on your screen, so you never mistake another heart for your own: `0` hides them, `1` draws them as the game does. Drawing only: their hearts still move, dodge and get hit on every PC. Each player can pick their own value. |
