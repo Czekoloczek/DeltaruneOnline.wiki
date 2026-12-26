@@ -26,13 +26,35 @@ No input arrived from another player for 10 seconds: their game crashed, their n
 **"the other player left the game" or "player N left the game"**
 Another player closed their game, and yours closes too. Start the session again together.
 
+**"your saves differ from the host's"**
+The game compares the saves before it starts. Delete `dr.ini` and all `filech` files in the folder `dronline_session` inside your save folder and put the host's in ([Playing with a friend](Playing-with-a-friend#1-start-from-the-same-saves)). Your own saves are not touched. The folder holds your co-op progress, so keep a copy first if yours is the newer one. If the host has `saves=session`, their files are in the host's folder `dronline_session` (the message says so). If it does not help, check that `seed=` is the same.
+
+**"the host plays in English / Japanese"**
+The texts are loaded before the connection exists, so the game sets the host's language for the session and closes. Start it again.
+
+**"seed= in dronline.ini differs from the host's"**
+Set the same number on every PC, or remove the line everywhere.
+
+**"the other player left the game before it began"**
+The other player closed the game, or their game closed itself at the start. In that case a message on their screen says why.
+
+**"your key settings differ from the host's" in the status line**
+Only a warning. Copy the host's `keyconfig_0.ini` to `keyconfig_2.ini` into `dronline_session` to be safe.
+
+**"a save could not be copied to …", "the mark of the first copy can't be deleted" or "the folder for the session's saves can't be written"**
+Before the first session a joining player's game copies the saves into `dronline_session`, and here it could not. The game starts offline, on your own saves, which the copy never changes. Check that the disk is not full and that the files named in the message are not write-protected or open in another program, then start again: the copy goes on where it stopped. Files in that folder whose names start with `dronline_` are the mod's own.
+
+**"your saves change while they are copied for the session"**
+Another copy of the game is running and saving. Close it and start again.
+
 **"IMMORTAL SOUL" in the status line**
 The host has `immortal=1` in `dronline.ini`, a test setting: nobody takes damage and there is no game over. To play normally, the host removes it ([Settings](Settings)). "immortal SOUL not in this build" means the setting is on but the patcher could not add it to your `data.win`; its output says why after "immortal SOUL hooks".
 
 **"DESYNC at frame N" in the status line**
 The games are no longer identical, so what you see may differ from what your partner sees. Usually the games did not start from the same files. Check:
 - the SHA-256 of `chapter5_windows/data.win` is the same on every PC ([Building](Building-the-online-version#steps), step 6); since protocol 4 the game refuses to connect otherwise, so this matters mostly for older builds;
-- everybody started from the host's save folder, including `keyconfig_mod.ini` and `true_config.ini`;
+- everybody has a build from 2026-12-26 or later: since then the game itself compares the saves and the language before it starts, and takes the Local Multiplayer options from the host;
+- the controls are the same on every PC (the status line warns when they are not);
 - `seed` and `players` are the same everywhere.
 
 If all of that matches, please report it with both `drnet.log` files: that is a bug we want to fix.

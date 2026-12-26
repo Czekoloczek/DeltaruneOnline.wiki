@@ -1,13 +1,22 @@
 One player **hosts** (player 1), the others **join** (player 2 and, with three players, player 3). Everybody needs the [online version built](Building-the-online-version) with an identical `data.win`.
 
-## 1. Start from the same files
+## 1. Start from the same saves
 
-All games must start from exactly the same state. Until this is automated ([#15](https://github.com/Czekoloczek/DeltaruneOnline/issues/15)), the host copies their save folder to the others by hand:
+The host plays on their own saves. Joining players play on a **copy** in the folder `dronline_session` inside their save folder, so a session never touches their own saves.
 
 - Save folder on Windows: `%LOCALAPPDATA%\DELTARUNE` (press Win + R, paste it, Enter).
 - On Linux with Proton: `<prefix>/drive_c/users/steamuser/AppData/Local/DELTARUNE`.
 
-Copy everything in it **except** `dronline.ini` and `drnet.log`, which belong to each player. That includes the save files, `keyconfig_mod.ini` (the Local Multiplayer settings, which change gameplay) and `true_config.ini` (the language). Joining players: back up your own folder first.
+Before the first session the host's saves have to get into that folder. Until this is automated ([#15](https://github.com/Czekoloczek/DeltaruneOnline/issues/15)) you do it by hand:
+
+1. The host sends `dr.ini` and all files whose names start with `filech` or `keyconfig` from their save folder.
+2. Each joining player makes the folder `dronline_session` in their save folder and puts the files in it. If the folder is there already, it holds your co-op progress so far: copy it somewhere if you want to keep it, then delete `dr.ini` and all `filech` files in it.
+
+After that every session goes on by itself: all games save the same progress, the host's into their own saves, yours into `dronline_session`. When the saves no longer match, for example because the host has played alone, the game says so before it starts, and you repeat the two steps.
+
+The Local Multiplayer settings (shared invincibility after a hit, easier bosses, old rhythm game and so on) come from the host. If the host plays in another language, the game takes it over for the session and asks you to start again.
+
+**The keys have to be the same for now** (that is why the `keyconfig` files are copied): with different ones the game goes on and warns you, but dialogue that names a key can go out of step.
 
 ## 2. Write `dronline.ini`
 
@@ -69,6 +78,10 @@ New-NetFirewallRule -DisplayName "DeltaruneOnline" -Direction Inbound -Protocol 
 
 ## Saving
 
-Every game runs the same session, so every game saves the same progress into its own save folder. To continue later, start again from the host's save (step 1).
+Every game runs the same session, so every game saves the same progress: the host into their own saves, everybody else into `dronline_session`. To continue later, just start again.
+
+To let another player host the same game, that player sets `saves=session` next to `mode=host`: their game then plays on `dronline_session` too, and that folder is where the others get the host's files from. The old host joins as usual and needs those files in their own `dronline_session` once.
+
+Never copy `dronline_session` over your own saves unless you want to replace them.
 
 If something goes wrong, see [Troubleshooting](Troubleshooting).

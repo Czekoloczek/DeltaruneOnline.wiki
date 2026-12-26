@@ -1,4 +1,4 @@
-The online mode is configured by `dronline.ini` in the game's save folder (`%LOCALAPPDATA%\DELTARUNE` on Windows; for Linux see [Playing with a friend](Playing-with-a-friend#1-start-from-the-same-files)). Without the file, or with `mode=off`, the patched game behaves exactly like the modded one. A full example is in [config/dronline.ini.example](https://github.com/Czekoloczek/DeltaruneOnline/blob/main/config/dronline.ini.example).
+The online mode is configured by `dronline.ini` in the game's save folder (`%LOCALAPPDATA%\DELTARUNE` on Windows; for Linux see [Playing with a friend](Playing-with-a-friend#1-start-from-the-same-saves)). Without the file, or with `mode=off`, the patched game behaves exactly like the modded one. A full example is in [config/dronline.ini.example](https://github.com/Czekoloczek/DeltaruneOnline/blob/main/config/dronline.ini.example).
 
 All keys go in the `[online]` section.
 
@@ -7,11 +7,12 @@ All keys go in the `[online]` section.
 | `mode` | `off`, `host`, `client`, `solo`, `record`, `replay` | `off` | `host` and `client` play online. `solo` runs through the online input layer alone, `record` and `replay` are for [testing determinism](https://github.com/Czekoloczek/DeltaruneOnline/blob/main/docs/DESIGN.md#testing-without-a-network-record-and-replay). |
 | `players` | `2`, `3` | `2` | Number of players in the session. Must be the same for everyone. Online it also sets the Local Multiplayer player count. |
 | `player` | `1`, `2`, `3` | `1` | Your player number. The host is always player 1. |
+| `saves` | `own`, `session` | `own` | Host only. `own` plays on this PC's own saves, `session` on the co-op copy in `dronline_session`, as joining players always do. For a player who used to join and now hosts the same co-op game. |
 | `host` | address | `127.0.0.1` | Joining players: the host's address (LAN, VPN or public). |
 | `port` | number | `7845` | UDP port. The host must be reachable on it. |
 | `delay` | `auto` or `0` to `7` | `auto` | Input delay in frames. `auto` picks it from the measured ping so the game never waits. A fixed `0` waits for the network every frame and slows the game down above about 30 ms ping. |
 | `maxdelay` | `0` to `7` | `6` | Upper limit for `delay=auto`. Higher numbers in `delay` or `maxdelay` count as `7`. |
-| `seed` | number | `1234` | Shared random seed. Must be the same for everyone. |
+| `seed` | number | `1234` | Shared random seed. Must be the same for everyone: with another one than the host's the game says so and closes before the session begins. |
 | `pad` | number | `-1` | Your gamepad index; `-1` uses the first connected gamepad. |
 | `other_souls` | `0` to `1` | `0.1` | How visible the other players' SOULs are in battle on your screen, so you never mistake another heart for your own: `0` hides them, `1` draws them as the game does. Drawing only: their hearts still move, dodge and get hit on every PC. Each player can pick their own value. |
 | `lag`, `jitter` | milliseconds | `0` | Testing only: extra latency (and random extra up to `jitter`) added to every packet this PC sends, to try the game with a slow connection on one PC. |
@@ -24,4 +25,4 @@ All keys go in the `[online]` section.
 
 `players`, `port` and `seed` must be the same on every PC, and `immortal` is taken from the host. The other keys are your own: they can differ between players.
 
-Options that are not online settings, like the controls and the Local Multiplayer options (shared invincibility after a hit, easier bosses, old rhythm game and so on), stay in the game's own menus and in `keyconfig_mod.ini`. They must be the same for everyone; see [Playing with a friend](Playing-with-a-friend#1-start-from-the-same-files).
+Options that are not online settings, like the controls and the Local Multiplayer options (shared invincibility after a hit, easier bosses, old rhythm game and so on), stay in the game's own menus. Online the Local Multiplayer options are taken from the host for the session. The controls must be the same for everyone for now; see [Playing with a friend](Playing-with-a-friend#1-start-from-the-same-saves).
